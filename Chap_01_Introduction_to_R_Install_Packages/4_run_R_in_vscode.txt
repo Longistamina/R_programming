@@ -1,0 +1,119 @@
+#-------------------------------------------------------------------------------------------------------------------------#
+#----------------------------------- Install miniconda3 and create environment -------------------------------------------#
+#-------------------------------------------------------------------------------------------------------------------------#
+
+1) Install miniconda3 for linux
+
+2) conda activate
+
+3) conda create -c conda-forge -n <env_name> r-base r-tidyverse
+
+#--------------------------------------------------------------------------------------------#
+#----------------------------------- VSCode setup -------------------------------------------#
+#--------------------------------------------------------------------------------------------#
+
+Go to vscode, install extensions: 
+  # R 
+  # R Debugger
+  # R Syntax
+  # R Extension Pack (Yuki Ueda)
+
+On your terminal, type command "which R" to get the path to R, for example: "/home/longdpt/miniconda3/envs/data/bin/R"
+(Note, the path must be fully explicit, not using "~" for /home......)
+
+On the search box (top of the screen), type this:
+    >Preferences: Open User Settings (JSON)
+
+Then press Enter
+
+Put these lines in that JSON file:
+{
+  "r.rterm.linux": "/home/longdpt/miniconda3/envs/data/bin/R",
+  "r.rpath.linux": "/home/longdpt/miniconda3/envs/data/bin/R",
+  "r.rterm.options": [
+    "--quiet"
+  ],
+  "r.lsp.diagnostics": false,
+  "[r]": {
+    "editor.semanticHighlighting.enabled": false
+  }
+}
+
+
+# The --quiet to automatically delete the R opening message
+# The "r.lsp.diagnostics" and "editor.semanticHighlighting.enabled" help disable the wavy warning lines
+
+Ctrl+S to save that file.
+
+########### Terminal: Clear ##################
+File -> Preferences -> Keyboard Shortcut -> search "Terminal: Clear" => set "Cltr + L"
+
+
+#### Run selected lines of codes:
+File -> Preferences -> Keyboard Shortcut -> search "R: Run Selection/Line" => set "Ctrl + Shift + Enter"
+(remember to remove the older Ctrl+Enter and Ctrl+Shift+Enter)
+
+
+#---------------------------------------------------------------------------#
+#------------------- Set up for R plot in vscode ---------------------------#
+#---------------------------------------------------------------------------#
+
+### Install httpgd
+conda install -c conda-forge r-httpgd
+install.packages("httpgd")
+
+### Open JSON settings
+View > Command Palette > Preferences: Open Settings (JSON)
+
+### Add settings:
+"r.plot.useHttpgd": true
+
+
+#-------------------------------------------------------------------------#
+#------------------- Open R terminal in vscode ---------------------------#
+#-------------------------------------------------------------------------#
+
+Press "Ctrl + ~" to toggle the Terminal Pannel (the black area at the bottom displaying code input and output)
+
+There, click the "V" to the right of "+" and choose "R Terminal"
+
+
+
+#--------------------------------------------------------------------------#
+#------------------------- JSON settings config ---------------------------#
+#--------------------------------------------------------------------------#
+
+View > Command Palette > Preferences: Open Settings (JSON)
+
+{
+  "r.rterm.linux": "/home/longdpt/miniconda3/envs/data/bin/R",
+  "r.rpath.linux": "/home/longdpt/miniconda3/envs/data/bin/R",
+  "r.rterm.options": [
+    "--quiet"
+  ],
+  "r.plot.useHttpgd": true,
+  "r.lsp.diagnostics": false,
+  "[r]": {
+    "editor.semanticHighlighting.enabled": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "python": true,
+    "r": false
+  },
+  "python.defaultInterpreterPath": "/home/longdpt/miniconda3/envs/data/bin/python",
+  "editor.largeFileOptimizations": false,
+  "python.terminal.activateEnvironment": true,
+  "python.terminal.activateEnvInCurrentTerminal": true,
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.xls": "default"
+  },
+  "workbench.settings.applyToAllProfiles": [
+    "python-envs.terminal.autoActivationType"
+  ]
+}

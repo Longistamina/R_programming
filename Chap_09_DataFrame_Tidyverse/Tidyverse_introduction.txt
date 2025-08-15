@@ -1,0 +1,16 @@
+# Tidyverse is a popular and powerful package in R for data processing and wrangling
+# Tidyverse contains also dplyr and ggplot2
+
+# Some main commands in tidyverse:
+## arrange()
+## filter()
+## mutate()
+## select()
+## summarize()
+
+# output_df <- function(input_df, conditions)
+
+# output_df <- input_df %>% 
+#     function_1(conditions) %>% 
+#     function_2(conditions) %>%
+#     function_3(conditions) %>%

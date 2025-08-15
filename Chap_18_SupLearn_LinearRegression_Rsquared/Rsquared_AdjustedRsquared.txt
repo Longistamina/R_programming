@@ -1,0 +1,100 @@
+https://www.youtube.com/watch?v=bMccdk8EdGo
+
+================================================================================
+                    R-SQUARED AND ADJUSTED R-SQUARED: KEY DIFFERENCES
+================================================================================
+
+WHAT IS R-SQUARED?
+==================
+R-squared (R²) measures the proportion of variance in the dependent variable that
+is explained by the independent variables in a regression model.
+
+Key Characteristics:
+- Range: 0 to 1 (0% to 100%)
+- R² = 0.80 means 80% of variance is explained
+- R² = 1 indicates perfect fit
+- R² = 0 means no fit
+
+Formula: R² = 1 - (RSS/TSS)
+Where RSS = Residual Sum of Squares, TSS = Total Sum of Squares
+
+WHAT IS ADJUSTED R-SQUARED?
+===========================
+Adjusted R-squared is a modified version that accounts for the number of
+predictors in the model. It provides a more accurate measure of model fit.
+
+Key Characteristics:
+- Range: Can be negative, typically 0 to 1
+- Penalizes addition of irrelevant predictors
+- Always less than or equal to R-squared
+
+Formula: Adjusted R² = 1 - (1-R²) × (n-1)/(n-k-1)
+Where n = observations, k = predictors
+
+KEY DIFFERENCES
+===============
+
+ASPECT                      | R-SQUARED              | ADJUSTED R-SQUARED
+--------------------------- | ---------------------- | ---------------------------
+New variables response      | Always increases       | Can increase or decrease
+Model complexity            | Ignores predictors     | Accounts for predictors
+Overfitting protection      | None                   | Built-in penalty
+Value comparison            | Generally higher       | Generally lower
+
+PURPOSE AND WHEN TO USE
+=======================
+
+USE R-SQUARED WHEN:
+- Simple linear regression (single predictor)
+- Basic measure of overall model fit
+- Comparing models with same number of predictors
+
+USE ADJUSTED R-SQUARED WHEN:
+- Multiple regression models
+- Comparing models with different numbers of predictors
+- Concerned about model overfitting
+- Determining if adding variables improves the model
+
+PRACTICAL MEANING
+=================
+
+R-SQUARED tells you:
+"What percentage of variation is explained by all predictors together?"
+
+ADJUSTED R-SQUARED tells you:
+"What percentage is explained by predictors that meaningfully contribute?"
+
+EXAMPLE:
+House price prediction model:
+- R² = 0.85: Model explains 85% of price variation
+- Adjusted R² = 0.82: After complexity penalty, 82% meaningfully explained
+
+Adding irrelevant variable (favorite color):
+- R² might increase to 0.851 (due to chance)
+- Adjusted R² might decrease to 0.815 (penalized for irrelevant addition)
+
+LIMITATIONS
+===========
+
+BOTH METRICS:
+- Assume linear relationships
+- Sensitive to outliers
+- Don't indicate causation
+- Can't detect assumption violations
+
+SPECIFIC:
+- R-squared: Can be misleadingly high with many predictors
+- Adjusted R-squared: Can be negative when model fits poorly
+
+BEST PRACTICES
+==============
+
+1. Always use adjusted R-squared with multiple predictors
+2. Don't rely solely on these metrics - examine residuals and diagnostics
+3. Consider context - "good" values depend on field and application
+4. Use both metrics together to understand fit and model efficiency
+
+CONCLUSION: Adjusted R-squared provides better model evaluation by accounting
+for complexity, helping build more reliable and parsimonious models.
+
+================================================================================
